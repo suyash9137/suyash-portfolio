@@ -4,8 +4,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "npx wrangler pages dev .next",
-    "deploy": "wrangler pages deploy .next",
     "start": "next start"
   },
   "dependencies": {
@@ -17,7 +15,6 @@
     "react-dom": "^19.1.2"
   },
   "devDependencies": {
-    "@cloudflare/next-on-pages": "^1.13.16",
     "@types/node": "^22",
     "@types/react": "^19",
     "autoprefixer": "^10",
