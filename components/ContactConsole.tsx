@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   AlertCircle,
@@ -127,6 +127,7 @@ function StretchWordmark({ word }: { word: string }) {
 }
 
 export default function ContactConsole() {
+  const mountedAt = useRef<number>(Date.now());
   const [copied, setCopied] = useState(false);
   const [positions, setPositions] =
     useState<Record<string, StickerPos>>(DEFAULT_STICKER_POS);
@@ -218,6 +219,7 @@ export default function ContactConsole() {
           subject: subject.trim(),
           message: message.trim(),
           website,
+          elapsedMs: Date.now() - mountedAt.current,
         }),
       });
 

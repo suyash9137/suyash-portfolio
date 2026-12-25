@@ -1,9 +1,17 @@
 {
-  "$schema": "https://schemas.wrangler.dev/wrangler.jsonc",
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "suyash-portfolio",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-25",
-  // nodejs_compat lets the Next-on-Pages server runtime and function code use
-  // process.env (RESEND_API_KEY, etc.) bound from Pages environment variables.
   "compatibility_flags": ["nodejs_compat"],
-  "pages_build_output_dir": ".next"
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  }
 }
