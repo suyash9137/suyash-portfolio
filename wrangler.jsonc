@@ -1,5 +1,9 @@
 {
+  "$schema": "https://schemas.wrangler.dev/wrangler.jsonc",
   "name": "suyash-portfolio",
-  "compatibility_date": "2026-12-01",
-  "pages_build_output_dir": "out"
+  "compatibility_date": "2026-12-25",
+  // nodejs_compat lets the Next-on-Pages server runtime and function code use
+  // process.env (RESEND_API_KEY, etc.) bound from Pages environment variables.
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": ".next"
 }
